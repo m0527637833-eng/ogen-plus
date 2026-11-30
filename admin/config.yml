@@ -1,1 +1,26 @@
 
+backend:
+  name: github
+  repo: m0527637833-eng/ogen-plus
+  branch: main
+
+locale: he
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "articles"
+    label: "מאמרים וחדשות"
+    folder: "content/articles"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "כותרת", name: "title", widget: "string"}
+      - {label: "תאריך פרסום", name: "date", widget: "datetime"}
+      - {label: "קטגוריה", name: "category", widget: "select", options: ["משכנתאות", "מיחזור משכנתא", "חדשות ועדכונים", "ריביות", "טיפים פיננסיים"]}
+      - {label: "תמונה", name: "image", widget: "image", required: false}
+      - {label: "תקציר", name: "description", widget: "text"}
+      - {label: "תוכן המאמר", name: "body", widget: "markdown"}
+
+
