@@ -91,7 +91,7 @@ h2{font-size:23px;color:var(--navy);margin:8px 0}
       <div class="eyebrow">שלב 2: פרטים והעלאת קובץ</div>
       <h2>כמעט סיימנו</h2>
       <p class="intro">הבנק שנבחר: <strong id="chosenBank"></strong>. מלאו את הפרטים והעלו את דוח היתרות בקובץ PDF.</p>
-      <form class="form" name="mortgage-report" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+      <form class="form" name="mortgage-report" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
         <input type="hidden" name="form-name" value="mortgage-report">
         <input type="hidden" name="subject" value="פנייה חדשה – בדיקה מהירה והעלאת דוח יתרות">
         <input type="hidden" id="bankHidden" name="bank">
@@ -103,7 +103,7 @@ h2{font-size:23px;color:var(--navy);margin:8px 0}
         <div class="field wide upload"><label for="report">העלאת דוח יתרות (PDF) <span class="required">*</span></label><input id="report" name="mortgage_report" type="file" accept="application/pdf,.pdf" required><div class="hint">יש להעלות קובץ PDF אחד. גודל מרבי: 7MB. מומלץ לוודא שהדוח קריא ומעודכן.</div></div>
         <label class="consent wide"><input type="checkbox" name="consent" value="מאשר/ת" required><span>אני מאשר/ת להעביר את הפרטים ואת דוח היתרות לצורך בדיקה ראשונית ויצירת קשר בנושא הפנייה.</span></label>
         <button class="submit" type="submit">שליחת הפרטים והדוח לבדיקה ←</button>
-        <p class="privacy wide">לאחר השליחה תופיע הודעת אישור. פרטי הפנייה וקישור לקובץ יועברו לכתובת המייל שתוגדר בהתראות Netlify.</p>
+        <p id="sendStatus" class="wide" role="status" aria-live="polite" hidden></p><p class="privacy wide">לאחר השליחה תופיע הודעת אישור. פרטי הפנייה וקישור לקובץ יועברו לכתובת המייל שתוגדר בהתראות Netlify.</p>
       </form>
       <div class="actions"><button id="backToGuide" class="secondary" type="button">→ חזרה להדרכה</button></div>
     </section>
@@ -193,9 +193,32 @@ document.getElementById('backToGuide').addEventListener('click',()=>{
   document.getElementById('bar2').classList.remove('active');document.getElementById('bar3').classList.remove('active');
   window.scrollTo({top:0,behavior:'smooth'});
 });
+
+const reportForm=document.querySelector('form[name="mortgage-report"]');
+const sendStatus=document.getElementById('sendStatus');
+reportForm.addEventListener('submit',async (event)=>{
+ event.preventDefault();
+ const file=document.getElementById('report').files[0];
+ const button=reportForm.querySelector('button[type="submit"]');
+ sendStatus.hidden=false;
+ if(!file || file.size>7*1024*1024){sendStatus.textContent='יש לבחור קובץ PDF עד 7MB.';return;}
+ button.disabled=true;
+ sendStatus.textContent='הדוח נשלח, נא להמתין...';
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),45000);
+ try {
+  const response=await fetch('/quick-check.html',{method:'POST',body:new FormData(reportForm),signal:controller.signal});
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  window.location.assign('/thank-you.html');
+ } catch(error){
+  sendStatus.textContent=error.name==='AbortError'?'לא התקבל אישור מהשרת תוך 45 שניות. ייתכן שהפנייה התקבלה; מומלץ לבדוק לפני שליחה חוזרת.':'לא התקבל אישור שליחה: '+error.message;
+ } finally {clearTimeout(timer);button.disabled=false;}
+});
+
 </script>
 </body>
 </html>
+
 
 <!-- Injection By NetFree -->
 <script src="https://netfree.link/injection-script/note-in-site.js" type="text/javascript" async  id="netfree-note-site" jsondata="%7B%22noteSite%22:%22%D7%9B%D7%93%D7%99%20%D7%A9%D7%94%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%94%D7%96%D7%94%20%D7%99%D7%97%D7%96%D7%A8%D7%95%20%D7%9E%D7%91%D7%93%D7%99%D7%A7%D7%94%2C%20%D7%99%D7%A9%20%D7%9C%D7%94%D7%92%D7%93%D7%99%D7%A8%20%5C%22%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A9%D7%9C%D7%95%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%D7%99%D7%9D%20%D7%A4%D7%A8%D7%98%D7%99%D7%99%D7%9D%2C%20%D7%91%D7%9E%D7%A7%D7%95%D7%9D%20%D7%9C%D7%97%D7%A1%D7%95%D7%9D%20%D7%90%D7%95%D7%AA%D7%9F%5C%22%20%D7%91%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%A1%D7%99%D7%A0%D7%95%D7%9F%20%5B%5B%D7%A6%D7%90%D7%98_AI_%D7%91%D7%A0%D7%98%D7%A4%D7%A8%D7%99%7C%D7%94%D7%99%D7%9B%D7%A0%D7%A1%D7%95%20%D7%9C%D7%9B%D7%90%D7%9F%20%D7%9C%D7%94%D7%A1%D7%91%D7%A8%20%D7%9E%D7%A4%D7%95%D7%A8%D7%98%5D%5D%22%2C%22noteSiteEn%22:%22For%20images%20on%20this%20website%20to%20work%20you%20need%20to%20set%20%5C%22Allow%20images%20on%20private%20sites%20to%20be%20sent%20for%20review%2C%20instead%20of%20blocking%20them%5C%22%20%5B%5BAI_Chats_in_NetFree%7CClick%20here%20to%20read%20more%5D%5D%22%7D"></script><script src="//netfree.link/injection-script/go-payment.js" type="text/javascript" async ></script>
