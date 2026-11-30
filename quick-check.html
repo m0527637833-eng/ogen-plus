@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בדיקה מהירה והעלאת דוח יתרות | ייעוץ משכנתאות</title>
+<meta name="description" content="בחרו את הבנק, קבלו הדרכה להפקת דוח יתרות משכנתא והעלו אותו לבדיקה ראשונית.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#071a35;--navy2:#0d2d55;--gold:#d8ad55;--gold2:#f3d38a;--cream:#fbf8f1;--text:#10233e;--muted:#66758b;--line:#e7eaf0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 5%,#1d4777 0,transparent 28%),linear-gradient(135deg,#071a35,#0d2d55);font-family:Heebo,Arial,sans-serif;color:var(--text);padding:32px 16px;direction:rtl}
+.wrap{max-width:760px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff;margin:0 0 24px;gap:12px}
+.brand{font-weight:900;font-size:21px}.back{color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:8px 14px;border-radius:30px}
+.panel{background:#fff;border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 24px 70px #0005}
+.eyebrow{color:#a47b28;font-weight:900;font-size:14px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:7px 0 10px;color:var(--navy)}
+h2{font-size:23px;color:var(--navy);margin:8px 0}
+.intro{color:var(--muted);line-height:1.7;margin:0 0 25px}
+.progress{display:flex;align-items:center;gap:9px;margin:0 0 25px;color:#78869a;font-size:13px;font-weight:700}
+.progress span{height:5px;flex:1;border-radius:10px;background:#e9edf3}.progress span.active{background:var(--gold)}
+.field{display:flex;flex-direction:column;gap:7px}.field label{font-weight:700;font-size:15px}
+.field input,.field select{width:100%;border:1px solid var(--line);background:#fbfcfe;border-radius:13px;padding:13px 14px;font:inherit;color:var(--text);outline:none}
+.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8ad5522}
+.bank-select{margin:20px 0}
+.guide{border:1px solid #eee4cf;background:linear-gradient(145deg,#fffdf8,#fff);border-radius:18px;padding:20px;margin:20px 0}
+.guide-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bank-icon{width:42px;height:42px;border-radius:13px;background:#f8edda;color:#91691e;display:grid;place-items:center;font-size:21px}
+.steps{list-style:none;padding:0;margin:15px 0;counter-reset:step}
+.steps li{position:relative;padding:0 42px 17px 0;line-height:1.6;color:#46566c;counter-increment:step}
+.steps li:before{content:counter(step);position:absolute;right:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f5e7c9;color:#815d1c;font-weight:900;font-size:13px}
+.steps li:last-child{padding-bottom:0}
+.guide-note{font-size:13px;line-height:1.6;color:#68778b;background:#f5f7fa;padding:12px 14px;border-radius:12px}
+.bank-link{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:#8b641d;font-weight:800;text-decoration:none;border-bottom:1px solid #d8ad55;padding-bottom:3px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.primary,.secondary,.submit{border:0;border-radius:999px;padding:14px 22px;font:900 16px Heebo;cursor:pointer;transition:.2s}
+.primary,.submit{background:linear-gradient(135deg,#f3d38a,#d8ad55);color:#14243a;box-shadow:0 10px 28px #d8ad5535}
+.secondary{background:#f1f4f8;color:#34445b}
+.primary:hover,.submit:hover,.secondary:hover{transform:translateY(-2px)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.wide{grid-column:1/-1}.upload{border:2px dashed #d8ad55;background:#fffaf0;border-radius:17px;padding:20px}
+.upload input{background:#fff}.hint{font-size:13px;color:var(--muted);line-height:1.55}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#526176;line-height:1.6}
+.consent input{margin-top:5px;accent-color:#a47b28}
+.submit{grid-column:1/-1;padding:16px 20px;font-size:18px}
+.privacy{font-size:12px;color:#78869a;line-height:1.6;margin:0}
+.required{color:#a33}footer{text-align:center;color:#c4d0df;font-size:13px;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:600px){.form{grid-template-columns:1fr}.wide,.submit{grid-column:auto}.top{align-items:flex-start}.brand{font-size:18px}.panel{border-radius:20px}.actions>*{width:100%}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><div class="brand">משה | ייעוץ משכנתאות</div><a class="back" href="index.html">חזרה לאתר ←</a></div>
+  <section class="panel">
+    <div class="eyebrow">מתחילים בבדיקה ראשונית</div>
+    <h1>בדיקה מהירה והעלאת דוח יתרות</h1>
+    <p class="intro">נבחר יחד את הבנק, נראה איך מפיקים את דוח יתרות המשכנתא, ואז תוכלו להעלות אותו ולשלוח פרטים לבדיקה.</p>
+    <div class="progress" aria-label="שלבי התהליך"><span id="bar1" class="active"></span><span id="bar2"></span><span id="bar3"></span></div>
+
+    <section id="bankStep">
+      <h2>שלב 1: באיזה בנק מתנהלת המשכנתא?</h2>
+      <p class="intro">בחרו את הבנק שבו מתנהלת המשכנתא כדי להציג את ההנחיות המתאימות.</p>
+      <div class="field bank-select">
+        <label for="bankChoice">בחירת בנק <span class="required">*</span></label>
+        <select id="bankChoice" required>
+          <option value="">בחירת בנק</option>
+          <option value="מזרחי טפחות">מזרחי טפחות</option>
+          <option value="לאומי">לאומי</option>
+          <option value="הפועלים">הפועלים</option>
+          <option value="דיסקונט">דיסקונט</option>
+          <option value="הבינלאומי">הבינלאומי</option>
+          <option value="מרכנתיל">מרכנתיל</option>
+          <option value="בנק ירושלים">בנק ירושלים</option>
+          <option value="אוצר החייל">אוצר החייל</option>
+          <option value="אחר">בנק אחר</option>
+        </select>
+      </div>
+      <div id="guide" class="guide" hidden aria-live="polite">
+        <div class="guide-head"><div class="bank-icon">⌂</div><div><div class="eyebrow">הדרכה להפקת הדוח</div><h2 id="guideTitle"></h2></div></div>
+        <p id="guideIntro" class="intro"></p>
+        <ol class="steps" id="guideSteps"></ol>
+        <div id="guideNote" class="guide-note"></div>
+        <a id="bankLink" class="bank-link" href="#" target="_blank" rel="noopener">מעבר לאתר הבנק ↗</a>
+      </div>
+      <div class="actions"><button id="toForm" class="primary" type="button" disabled>הבנתי, להמשך העלאת הדוח ←</button></div>
+    </section>
+
+    <section id="formStep" hidden>
+      <div class="eyebrow">שלב 2: פרטים והעלאת קובץ</div>
+      <h2>כמעט סיימנו</h2>
+      <p class="intro">הבנק שנבחר: <strong id="chosenBank"></strong>. מלאו את הפרטים והעלו את דוח היתרות בקובץ PDF.</p>
+      <form class="form" name="mortgage-report" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+        <input type="hidden" name="form-name" value="mortgage-report">
+        <input type="hidden" name="subject" value="פנייה חדשה – בדיקה מהירה והעלאת דוח יתרות">
+        <input type="hidden" id="bankHidden" name="bank">
+        <p hidden><label>לא למלא: <input name="bot-field"></label></p>
+        <div class="field"><label for="full-name">שם מלא <span class="required">*</span></label><input id="full-name" name="name" autocomplete="name" required placeholder="שם פרטי ומשפחה"></div>
+        <div class="field"><label for="phone">טלפון נייד <span class="required">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="05X-XXXXXXX"></div>
+        <div class="field"><label for="email">כתובת מייל</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+        <div class="field"><label for="goal">מה תרצו לבדוק?</label><select id="goal" name="request_type"><option value="בדיקת מחזור משכנתא">בדיקת מחזור משכנתא</option><option value="בדיקת תנאי המשכנתא הקיימת">בדיקת תנאי המשכנתא הקיימת</option><option value="אחר">אחר</option></select></div>
+        <div class="field wide upload"><label for="report">העלאת דוח יתרות (PDF) <span class="required">*</span></label><input id="report" name="mortgage_report" type="file" accept="application/pdf,.pdf" required><div class="hint">יש להעלות קובץ PDF אחד. גודל מרבי: 7MB. מומלץ לוודא שהדוח קריא ומעודכן.</div></div>
+        <label class="consent wide"><input type="checkbox" name="consent" value="מאשר/ת" required><span>אני מאשר/ת להעביר את הפרטים ואת דוח היתרות לצורך בדיקה ראשונית ויצירת קשר בנושא הפנייה.</span></label>
+        <button class="submit" type="submit">שליחת הפרטים והדוח לבדיקה ←</button>
+        <p class="privacy wide">לאחר השליחה תופיע הודעת אישור. פרטי הפנייה וקישור לקובץ יועברו לכתובת המייל שתוגדר בהתראות Netlify.</p>
+      </form>
+      <div class="actions"><button id="backToGuide" class="secondary" type="button">→ חזרה להדרכה</button></div>
+    </section>
+  </section>
+  <footer>משה – ייעוץ משכנתאות</footer>
+</main>
+<script>
+const bankInfo = {
+  "מזרחי טפחות": {
+    url:"https://www.mizrahi-tefahot.co.il/",
+    intro:"אם יש לכם גם חשבון עו״ש במזרחי טפחות, ניתן להפיק את האישור דרך האתר. אם יש לכם משכנתא בלבד, השתמשו בדרך החלופית.",
+    steps:["היכנסו לחשבון באתר הבנק והזינו את פרטי הכניסה.","בחרו: הלוואות ומשכנתאות.","בחרו: המשכנתא שלי.","היכנסו אל: בקשות וטפסים.","בחרו: הפקת אישורים.","לחצו על: הפקת אישור יתרות."],
+    note:"משכנתא בלבד, ללא חשבון עו״ש: לחצו על אייקון „טפחות”, הזינו את נתוני הזיהוי וקוד חד־פעמי שיישלח לנייד. אפשר גם לפנות למרכז המשכנתאות בטלפון *8860."
+  },
+  "לאומי": {
+    url:"https://www.leumi.co.il/",
+    intro:"היכנסו לאתר הבנק עם שם המשתמש והסיסמה שלכם.",
+    steps:["התחברו לחשבון באמצעות פרטי הכניסה.","פתחו את התפריט.","בחרו: הלוואות ומשכנתאות.","בחרו: הזמנת מסמכי משכנתאות.","לחצו על: אישור יתרות לסילוק."],
+    note:"המסמך יתקבל ביום המחרת בתיבת הדואר באתר האישי. ניתן לפנות למוקד בטלפון *6062."
+  },
+  "הפועלים": {
+    url:"https://www.bankhapoalim.co.il/",
+    intro:"המסלול באתר מיועד למי שיש לו גם חשבון עו״ש בבנק הפועלים.",
+    steps:["היכנסו לחשבון באתר הבנק והזינו שם משתמש וסיסמה.","בחרו: הלוואות ומשכנתא.","בחרו: פעולות במשכנתא.","בחרו: הפקת דוחות.","לחצו על: דו״ח פרטי משכנתאות."],
+    note:"הדוח מתקבל מיד כקובץ להדפסה או לשמירה במחשב. אם יש לכם משכנתא בלבד, ללא חשבון עו״ש, ניתן להזמין דרך המוקד בלבד: *2401."
+  },
+  "דיסקונט": {
+    url:"https://www.discountbank.co.il/",
+    intro:"המסלול באתר מיועד למי שיש לו גם חשבון עו״ש בבנק דיסקונט.",
+    steps:["היכנסו לחשבון באתר הבנק.","בחרו: תפריט.","בחרו: משכנתאות.","לחצו על: פירוט המשכנתא המלא כולל יתרה לסילוק (תדפיס)."],
+    note:"הדוח מתקבל מיד כקובץ להדפסה או לשמירה במחשב. אם יש לכם משכנתא בלבד, ללא חשבון עו״ש, ניתן להזמין דרך המוקד בלבד: *2009."
+  },
+  "הבינלאומי": {
+    url:"https://www.fibi.co.il/",
+    intro:"ההנחיות במדריך מתייחסות לקבוצת הבינלאומי, דרך האתר או האפליקציה.",
+    steps:["היכנסו לאזור האישי באתר או באפליקציה.","בחרו: הלוואות ומשכנתאות.","בחרו: משכנתאות.","היכנסו אל: פירוט משכנתאות.","בחרו: כלל ההלוואות הקיימות.","לחצו על: הדפס."],
+    note:"הדוח מתקבל באופן מיידי וניתן להורדה או להדפסה. מוקד המשכנתאות: *3533."
+  },
+  "מרכנתיל": {
+    url:"https://www.mercantile.co.il/",
+    intro:"ניתן להפיק את הדוח דרך אתר הבנק או האפליקציה, אם יש לכם גם חשבון עו״ש במרכנתיל.",
+    steps:["היכנסו לחשבון באתר או באפליקציה.","פתחו את התפריט.","בחרו: משכנתאות.","לחצו על: פירוט המשכנתא המלא כולל יתרה לסילוק (תדפיס)."],
+    note:"הדוח מתקבל מיד כקובץ להדפסה או לשמירה במחשב. אם יש לכם משכנתא בלבד, ללא חשבון עו״ש, ניתן להזמין דרך המוקד בלבד: *2009."
+  },
+  "בנק ירושלים": {
+    url:"https://www.bankjerusalem.co.il/",
+    intro:"היכנסו לאתר הבנק או לאפליקציה.",
+    steps:["היכנסו לאזור האישי.","בחרו: משכנתאות.","בחרו: בקשות שירות.","לחצו על: בקשה לקבלת מצב חשבון משכנתא.","בחרו: קבלת דו״ח במייל."],
+    note:"אפשר לפנות גם לשירות הלקוחות בטלפון *5726."
+  },
+  "אוצר החייל": {
+    url:"https://www.fibi.co.il/",
+    intro:"במדריך המצורף ההנחיות מופיעות תחת „קבוצת הבינלאומי”. אם המשכנתא שלכם באוצר החייל, נסו את מסלול קבוצת הבינלאומי באתר או באפליקציה.",
+    steps:["היכנסו לאזור האישי באתר או באפליקציה.","בחרו: הלוואות ומשכנתאות.","בחרו: משכנתאות.","היכנסו אל: פירוט משכנתאות.","בחרו: כלל ההלוואות הקיימות.","לחצו על: הדפס."],
+    note:"המסלול מבוסס על ההנחיות במדריך לקבוצת הבינלאומי. מוקד המשכנתאות המופיע במדריך: *3533."
+  },
+  "אחר": {
+    url:"",
+    intro:"בחרתם בנק שאינו מופיע במדריך המצורף.",
+    steps:["היכנסו לאתר או לאפליקציה של הבנק.","חפשו באזור המשכנתאות אפשרות להפקת דוח יתרות לסילוק או אישור יתרות.","אם אינכם מוצאים את האפשרות, פנו לבנק ובקשו דוח יתרות משכנתא לצורך בדיקה."],
+    note:"שמות המסמכים עשויים להיות שונים בין הבנקים."
+  }
+};
+const choice=document.getElementById('bankChoice'), guide=document.getElementById('guide'), next=document.getElementById('toForm');
+const bankStep=document.getElementById('bankStep'), formStep=document.getElementById('formStep');
+choice.addEventListener('change',()=>{
+  const bank=choice.value, info=bankInfo[bank];
+  if(!info){guide.hidden=true;next.disabled=true;return;}
+  document.getElementById('guideTitle').textContent=bank;
+  document.getElementById('guideIntro').textContent=info.intro;
+  document.getElementById('guideSteps').innerHTML=info.steps.map(s=>'<li>'+s+'</li>').join('');
+  document.getElementById('guideNote').textContent=info.note||'';
+  const link=document.getElementById('bankLink');
+  if(info.url){link.href=info.url;link.hidden=false;}else{link.hidden=true;link.removeAttribute('href');}
+  guide.hidden=false;next.disabled=false;
+});
+next.addEventListener('click',()=>{
+  if(!choice.value)return;
+  document.getElementById('bankHidden').value=choice.value;
+  document.getElementById('chosenBank').textContent=choice.value;
+  bankStep.hidden=true;formStep.hidden=false;
+  document.getElementById('bar2').classList.add('active');document.getElementById('bar3').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('backToGuide').addEventListener('click',()=>{
+  formStep.hidden=true;bankStep.hidden=false;
+  document.getElementById('bar2').classList.remove('active');document.getElementById('bar3').classList.remove('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
+
+<!-- Injection By NetFree -->
+<script src="https://netfree.link/injection-script/note-in-site.js" type="text/javascript" async  id="netfree-note-site" jsondata="%7B%22noteSite%22:%22%D7%9B%D7%93%D7%99%20%D7%A9%D7%94%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%94%D7%96%D7%94%20%D7%99%D7%97%D7%96%D7%A8%D7%95%20%D7%9E%D7%91%D7%93%D7%99%D7%A7%D7%94%2C%20%D7%99%D7%A9%20%D7%9C%D7%94%D7%92%D7%93%D7%99%D7%A8%20%5C%22%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A9%D7%9C%D7%95%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%D7%99%D7%9D%20%D7%A4%D7%A8%D7%98%D7%99%D7%99%D7%9D%2C%20%D7%91%D7%9E%D7%A7%D7%95%D7%9D%20%D7%9C%D7%97%D7%A1%D7%95%D7%9D%20%D7%90%D7%95%D7%AA%D7%9F%5C%22%20%D7%91%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%A1%D7%99%D7%A0%D7%95%D7%9F%20%5B%5B%D7%A6%D7%90%D7%98_AI_%D7%91%D7%A0%D7%98%D7%A4%D7%A8%D7%99%7C%D7%94%D7%99%D7%9B%D7%A0%D7%A1%D7%95%20%D7%9C%D7%9B%D7%90%D7%9F%20%D7%9C%D7%94%D7%A1%D7%91%D7%A8%20%D7%9E%D7%A4%D7%95%D7%A8%D7%98%5D%5D%22%2C%22noteSiteEn%22:%22For%20images%20on%20this%20website%20to%20work%20you%20need%20to%20set%20%5C%22Allow%20images%20on%20private%20sites%20to%20be%20sent%20for%20review%2C%20instead%20of%20blocking%20them%5C%22%20%5B%5BAI_Chats_in_NetFree%7CClick%20here%20to%20read%20more%5D%5D%22%7D"></script><script src="//netfree.link/injection-script/go-payment.js" type="text/javascript" async ></script>
+<script src="//netfree.link/injection-script/popup-card-init.js" type="text/javascript" async ></script>
