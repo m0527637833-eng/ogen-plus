@@ -196,29 +196,20 @@ document.getElementById('backToGuide').addEventListener('click',()=>{
 
 const reportForm=document.querySelector('form[name="mortgage-report"]');
 const sendStatus=document.getElementById('sendStatus');
-reportForm.addEventListener('submit',async (event)=>{
- event.preventDefault();
- const file=document.getElementById('report').files[0];
- const button=reportForm.querySelector('button[type="submit"]');
- sendStatus.hidden=false;
- if(!file || file.size>7*1024*1024){sendStatus.textContent='יש לבחור קובץ PDF עד 7MB.';return;}
- button.disabled=true;
- sendStatus.textContent='הדוח נשלח, נא להמתין...';
- const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),45000);
- try {
-  const response=await fetch('/quick-check.html',{method:'POST',body:new FormData(reportForm),signal:controller.signal});
-  if(!response.ok) throw new Error('HTTP '+response.status);
-  window.location.assign('/thank-you.html');
- } catch(error){
-  sendStatus.textContent=error.name==='AbortError'?'לא התקבל אישור מהשרת תוך 45 שניות. ייתכן שהפנייה התקבלה; מומלץ לבדוק לפני שליחה חוזרת.':'לא התקבל אישור שליחה: '+error.message;
- } finally {clearTimeout(timer);button.disabled=false;}
+reportForm.addEventListener('submit',(event)=>{
+  const file=document.getElementById('report').files[0];
+  sendStatus.hidden=false;
+  if(!file || file.size>7*1024*1024){
+    event.preventDefault();
+    sendStatus.textContent='יש לבחור קובץ PDF עד 7MB.';
+    return;
+  }
+  sendStatus.textContent='שולח את הדוח, נא להמתין...';
 });
 
 </script>
 </body>
 </html>
-
 
 <!-- Injection By NetFree -->
 <script src="https://netfree.link/injection-script/note-in-site.js" type="text/javascript" async  id="netfree-note-site" jsondata="%7B%22noteSite%22:%22%D7%9B%D7%93%D7%99%20%D7%A9%D7%94%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%94%D7%96%D7%94%20%D7%99%D7%97%D7%96%D7%A8%D7%95%20%D7%9E%D7%91%D7%93%D7%99%D7%A7%D7%94%2C%20%D7%99%D7%A9%20%D7%9C%D7%94%D7%92%D7%93%D7%99%D7%A8%20%5C%22%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A9%D7%9C%D7%95%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%D7%99%D7%9D%20%D7%A4%D7%A8%D7%98%D7%99%D7%99%D7%9D%2C%20%D7%91%D7%9E%D7%A7%D7%95%D7%9D%20%D7%9C%D7%97%D7%A1%D7%95%D7%9D%20%D7%90%D7%95%D7%AA%D7%9F%5C%22%20%D7%91%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%A1%D7%99%D7%A0%D7%95%D7%9F%20%5B%5B%D7%A6%D7%90%D7%98_AI_%D7%91%D7%A0%D7%98%D7%A4%D7%A8%D7%99%7C%D7%94%D7%99%D7%9B%D7%A0%D7%A1%D7%95%20%D7%9C%D7%9B%D7%90%D7%9F%20%D7%9C%D7%94%D7%A1%D7%91%D7%A8%20%D7%9E%D7%A4%D7%95%D7%A8%D7%98%5D%5D%22%2C%22noteSiteEn%22:%22For%20images%20on%20this%20website%20to%20work%20you%20need%20to%20set%20%5C%22Allow%20images%20on%20private%20sites%20to%20be%20sent%20for%20review%2C%20instead%20of%20blocking%20them%5C%22%20%5B%5BAI_Chats_in_NetFree%7CClick%20here%20to%20read%20more%5D%5D%22%7D"></script><script src="//netfree.link/injection-script/go-payment.js" type="text/javascript" async ></script>
