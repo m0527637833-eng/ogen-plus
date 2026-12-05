@@ -1,5 +1,22 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zesty-mermaid-5ecdda.netlify.app/</loc></url>
-  <url><loc>https://zesty-mermaid-5ecdda.netlify.app/quick-check</loc></url>
+  <url>
+    <loc>https://zesty-mermaid-5ecdda.netlify.app/</loc>
+  </url>
+  <url>
+    <loc>https://zesty-mermaid-5ecdda.netlify.app/new-mortgage.html</loc>
+  </url>
+  <url>
+    <loc>https://zesty-mermaid-5ecdda.netlify.app/refinance.html</loc>
+  </url>
+  <url>
+    <loc>https://zesty-mermaid-5ecdda.netlify.app/debt-consolidation.html</loc>
+  </url>
+  <url>
+    <loc>https://zesty-mermaid-5ecdda.netlify.app/home-equity.html</loc>
+  </url>
+  <url>
+    <loc>https://zesty-mermaid-5ecdda.netlify.app/quick-check</loc>
+  </url>
 </urlset>
